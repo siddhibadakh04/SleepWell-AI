@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SleepWell AI | Sleep Health Assessment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172b4d;
+        }
+
+        header {
+            background: #101f3c;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #43d6c5;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #43d6c5;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #101f3c, #173d61);
+            color: white;
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(67, 214, 197, 0.15);
+            color: #43d6c5;
+            padding: 9px 17px;
+            border-radius: 25px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #43d6c5;
+        }
+
+        .hero p {
+            color: #d0dbea;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #43d6c5;
+            color: #10213d;
+            padding: 14px 27px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero-icon {
+            font-size: 125px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .section {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #718096;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(20, 40, 70, 0.06);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #718096;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .assessment {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(20, 40, 70, 0.07);
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .assessment h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .assessment-intro {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+            outline: none;
+            background: #fbfcfe;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #20b8aa;
+            box-shadow: 0 0 0 3px rgba(32, 184, 170, 0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: #102b4c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #168f91;
+        }
+
+        .notice {
+            margin-top: 18px;
+            color: #718096;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #101f3c;
+            color: #cbd5e1;
+            padding: 25px 8%;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ SleepWell AI</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#assessment">Assessment</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">AI-POWERED SLEEP HEALTH PLATFORM</div>
+
+        <h1>
+            Understand Your Sleep.<br>
+            Improve Your <span>Wellness.</span>
+        </h1>
+
+        <p>
+            SleepWell AI uses Machine Learning to analyze your
+            lifestyle and sleep-related information to identify
+            potential sleep disorder risks and support healthier
+            lifestyle decisions.
+        </p>
+
+        <a href="#assessment" class="hero-btn">
+            Start Sleep Assessment →
+        </a>
+
+    </div>
+
+    <div class="hero-icon">🌙</div>
+
+</section>
+
+<section class="section" id="features">
+
+    <div class="section-title">
+        <h2>Intelligent Sleep Analysis</h2>
+        <p>Technology designed to help you understand your sleep health.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>AI Prediction</h3>
+            <p>
+                Machine Learning models analyze your lifestyle
+                information to estimate potential sleep disorder risk.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Health Analysis</h3>
+            <p>
+                Evaluate sleep duration, sleep quality, stress,
+                physical activity and other lifestyle indicators.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">💙</div>
+            <h3>Wellness Awareness</h3>
+            <p>
+                Understand lifestyle factors associated with
+                sleep health and encourage healthier habits.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="assessment">
+
+    <div class="section-title">
+        <h2>Sleep Health Assessment</h2>
+        <p>Enter your details to generate an AI-based prediction.</p>
+    </div>
+
+    <div class="assessment">
+
+        <h2>Personal Health Information</h2>
+
+        <p class="assessment-intro">
+            Please provide accurate information in all fields.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="Gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="Age"
+                           min="18" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Occupation</label>
+                    <select name="Occupation" required>
+                        <option value="">Select Occupation</option>
+                        <option>Software Engineer</option>
+                        <option>Doctor</option>
+                        <option>Sales Representative</option>
+                        <option>Teacher</option>
+                        <option>Nurse</option>
+                        <option>Engineer</option>
+                        <option>Accountant</option>
+                        <option>Scientist</option>
+                        <option>Lawyer</option>
+                        <option>Salesperson</option>
+                        <option>Manager</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Sleep Duration (hours)</label>
+                    <input type="number" name="Sleep_Duration"
+                           min="1" max="24" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quality of Sleep (1–10)</label>
+                    <input type="number" name="Quality_of_Sleep"
+                           min="1" max="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Physical Activity Level (minutes)</label>
+                    <input type="number" name="Physical_Activity"
+                           min="0" max="500" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Stress Level (1–10)</label>
+                    <input type="number" name="Stress_Level"
+                           min="1" max="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>BMI Category</label>
+                    <select name="BMI_Category" required>
+                        <option value="">Select BMI Category</option>
+                        <option>Normal</option>
+                        <option>Normal Weight</option>
+                        <option>Overweight</option>
+                        <option>Obese</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Heart Rate (BPM)</label>
+                    <input type="number" name="Heart_Rate"
+                           min="30" max="220" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Daily Steps</label>
+                    <input type="number" name="Daily_Steps"
+                           min="0" max="100000" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Systolic Blood Pressure</label>
+                    <input type="number" name="Systolic_BP"
+                           min="60" max="250" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Diastolic Blood Pressure</label>
+                    <input type="number" name="Diastolic_BP"
+                           min="30" max="150" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Generate Sleep Health Prediction →
+            </button>
+
+        </form>
+
+        <p class="notice">
+            Disclaimer: This system is an educational Machine Learning
+            project and does not provide medical diagnosis.
+            Consult a qualified healthcare professional for medical advice.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>✦ SleepWell AI</h3>
+    Intelligent Sleep Health and Lifestyle Classification System
+    <br>
+    AI & Machine Learning Project | 2026
+</footer>
+
+</body>
+</html>

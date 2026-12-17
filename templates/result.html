@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SleepWell AI | Prediction Result</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fc;
+            color: #172b4d;
+        }
+
+        header {
+            background: #101f3c;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #43d6c5;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .prediction {
+            background: #eafaf7;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .prediction h2 {
+            color: #087f73;
+            margin-top: 10px;
+            font-size: 25px;
+        }
+
+        .risk {
+            background: #f1f5fb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .risk h3 {
+            margin-top: 8px;
+        }
+
+        .probability {
+            margin: 25px 0;
+        }
+
+        .progress {
+            width: 100%;
+            height: 13px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #20b8aa;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .recommendations {
+            text-align: left;
+            padding: 20px;
+            line-height: 2;
+        }
+
+        .recommendations h2 {
+            margin-bottom: 10px;
+            color: #087f73;
+        }
+
+        .button {
+            display: inline-block;
+            margin: 12px 5px 0;
+            background: #102b4c;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #168f91;
+            transform: translateY(-2px);
+        }
+
+        .note {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            background: #101f3c;
+            color: #cbd5e1;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+
+            .result-card {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .button {
+                display: block;
+                margin: 15px auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">✦ SleepWell AI</div>
+
+    <div>Prediction Dashboard</div>
+
+</header>
+
+
+<div class="container">
+
+    <div class="result-card">
+
+        <div class="icon">🌙</div>
+
+        <h1>Sleep Health Assessment</h1>
+
+        <p class="subtitle">
+            Your Machine Learning prediction has been generated.
+        </p>
+
+
+        <!-- PREDICTION RESULT -->
+
+        <div class="prediction">
+
+            <p>Predicted Result</p>
+
+            <h2>{{ prediction }}</h2>
+
+        </div>
+
+
+        <!-- RISK CLASSIFICATION -->
+
+        <div class="risk">
+
+            <p>Risk Classification</p>
+
+            <h3>{{ risk }}</h3>
+
+        </div>
+
+
+        <!-- PROBABILITY -->
+
+        <div class="probability">
+
+            <p>Estimated Disorder Probability</p>
+
+            <h2>{{ probability }}%</h2>
+
+            <div class="progress">
+
+                <div class="progress-bar"
+                     style="width: {{ probability }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <div class="risk">
+
+            <div class="recommendations">
+
+                <h2>💙 Your Sleep Wellness Recommendations</h2>
+
+                <ul>
+
+                    {% for item in recommendations %}
+
+                        <li>{{ item }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- DOWNLOAD PDF BUTTON -->
+
+        <a href="{{ url_for('download_report') }}" class="button">
+
+            📄 Download PDF Report
+
+        </a>
+
+
+        <!-- BACK TO HOME BUTTON -->
+
+        <a href="/" class="button">
+
+            ← Back to Home
+
+        </a>
+
+
+        <!-- DISCLAIMER -->
+
+        <p class="note">
+
+            Disclaimer: This result is generated by an educational
+            Machine Learning model. It is not a medical diagnosis.
+            Please consult a qualified healthcare professional
+            for medical advice.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    SleepWell AI | Intelligent Sleep Health Classification System
+
+    <br>
+
+    AI & Machine Learning Project | 2026
+
+</footer>
+
+</body>
+
+</html>
